@@ -79,7 +79,6 @@ def dag_tmdb():
 
             return df_film.to_dict(orient='records')
 
-        
         film_data_dropp =  dropped_column(film_data)
 
     with TaskGroup('Loading-Volume-Data') as loading_volume:
@@ -120,7 +119,7 @@ def dag_tmdb():
 
             url = f'{host}/api/2.0/fs/files/{caminho_volume}'
 
-            data = '\n'.join(json.dumps(item,ensure_ansii=False) for item in data_film)
+            data = '\n'.join(json.dumps(item,ensure_ascii=False) for item in data_film)
 
             response = requests.put(url,headers=headers,data=data.encode('utf-8'))
             response.raise_for_status()
